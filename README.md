@@ -1,34 +1,46 @@
 # adsterra-ad
 
-Framework-ready ad components for Adsterra with adapters for React, Vue, and Svelte.
+Framework-ready ad components for Adsterra with adapters for **React / Remix / Next.js**, **Vue**, **Svelte**, **Angular**, **Web Components** (SolidJS, Astro, HTMX, Vanilla HTML), and **Flutter** (iOS, Android, Web).
 
 This is a community project. It is not affiliated with, endorsed by, sponsored by, or officially associated with Adsterra.
 
-## Install
+## Installation
 
-### Option A: npm package (recommended)
+### Web Frameworks (npm)
 
 ```bash
+# React, Remix, Next.js
 npm i @adsterra-ad/react
-# or
+
+# Vue 3
 npm i @adsterra-ad/vue
-# or
+
+# Svelte / SvelteKit
 npm i @adsterra-ad/svelte
+
+# Angular
+npm i @adsterra-ad/angular
+
+# Web Components (SolidJS, Astro, HTMX, Qwik, Vanilla JS)
+npm i @adsterra-ad/web-components
 ```
 
-### Option B: directly from GitHub
+### Flutter (pub.dev / local path)
 
-If packages are not published yet, users can install directly from GitHub:
+In your Flutter app's `pubspec.yaml`:
 
-```bash
-npm i github:<your-org-or-user>/adsterra-ad#main
+```yaml
+dependencies:
+  flutter_adsterra_ad: ^0.1.4
 ```
 
-Note: direct GitHub install is best for testing. For public consumption, publishing each adapter package to npm is better.
+---
 
-## Usage
+## Usage Examples
 
-### React
+### 1. React / Remix / Next.js
+
+`@adsterra-ad/react` works out of the box with React, Remix, Next.js App Router & Pages Router (fully SSR hydration safe).
 
 ```tsx
 import { AdBanner, AdContainer, configureAds } from '@adsterra-ad/react';
@@ -46,7 +58,7 @@ export default function Page() {
         adLabel="Advertisement"
         showAdLabel={true}
         adLabelPosition="top-center"
-        showFallbackPlaceholder={import.meta.env.DEV}
+        showFallbackPlaceholder={process.env.NODE_ENV === 'development'}
       />
 
       <AdContainer
@@ -58,7 +70,124 @@ export default function Page() {
 }
 ```
 
-### Vue 3
+---
+
+### 2. Angular
+
+Import `AdBannerComponent` and `AdContainerComponent` directly into your Standalone Components or NgModule.
+
+```typescript
+import { Component } from '@angular/core';
+import { AdBannerComponent, AdContainerComponent, configureAds } from '@adsterra-ad/angular';
+
+configureAds({
+  '300x250': 'YOUR_300x250_KEY',
+  '728x90': 'YOUR_728x90_KEY'
+});
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [AdBannerComponent, AdContainerComponent],
+  template: `
+    <ad-banner
+      format="300x250"
+      adLabel="Advertisement"
+      [showAdLabel]="true"
+      adLabelPosition="top-center"
+      [showFallbackPlaceholder]="true"
+    ></ad-banner>
+
+    <ad-container
+      format="728x90"
+      [showAdLabel]="false"
+    ></ad-container>
+  `
+})
+export class AppComponent {}
+```
+
+---
+
+### 3. Web Components (SolidJS, Astro, Qwik, HTMX, Alpine, HTML)
+
+Import `@adsterra-ad/web-components` once at startup to register custom elements `<ad-banner>` and `<ad-container>`.
+
+```html
+<script type="module">
+  import { configureAds } from 'https://cdn.jsdelivr.net/npm/@adsterra-ad/web-components/+esm';
+
+  configureAds({
+    '300x250': 'YOUR_300x250_KEY',
+    '728x90': 'YOUR_728x90_KEY'
+  });
+</script>
+
+<ad-banner
+  format="300x250"
+  ad-label="Advertisement"
+  show-ad-label="true"
+  ad-label-position="top-center"
+  show-fallback-placeholder="true"
+></ad-banner>
+
+<ad-container
+  format="728x90"
+  show-ad-label="false"
+></ad-container>
+```
+
+---
+
+### 4. Flutter (Mobile & Web)
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter_adsterra_ad/flutter_adsterra_ad.dart';
+
+void main() {
+  configureAds({
+    '300x250': 'YOUR_300x250_KEY',
+    '728x90': 'YOUR_728x90_KEY',
+  });
+
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Adsterra Ads in Flutter')),
+        body: const Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AdBanner(
+                format: AdFormat.format300x250,
+                showAdLabel: true,
+                showFallbackPlaceholder: true,
+              ),
+              SizedBox(height: 20),
+              AdContainer(
+                format: AdFormat.format728x90,
+                showAdLabel: false,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
+---
+
+### 5. Vue 3
 
 ```vue
 <script setup lang="ts">
@@ -76,7 +205,7 @@ configureAds({
     ad-label="Advertisement"
     :show-ad-label="true"
     ad-label-position="top-center"
-    :show-fallback-placeholder="import.meta.env.DEV"
+    :show-fallback-placeholder="true"
   />
 
   <AdContainer
@@ -86,7 +215,9 @@ configureAds({
 </template>
 ```
 
-### Svelte
+---
+
+### 6. Svelte
 
 ```svelte
 <script lang="ts">
@@ -112,7 +243,9 @@ configureAds({
 />
 ```
 
-## Props
+---
+
+## Props / Attributes Matrix
 
 - `format`: `'300x250' | '160x300' | '728x90' | '468x60' | '320x50' | '160x600' | 'native'`
 - `provider?`: `'adsterra'`
@@ -120,44 +253,39 @@ configureAds({
 - `adLabel?`: `string`
 - `showAdLabel?`: `boolean`
 - `adLabelPosition?`: `'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'`
-- `showFallbackPlaceholder?`: `boolean` (shows a local dummy ad when the real ad fails to load; useful for development/testing)
+- `showFallbackPlaceholder?`: `boolean` (shows dummy ad when real ad fails or during dev)
 - `fallbackPlaceholderText?`: `string`
-- `onLoad?`: `() => void`
-- `onError?`: `() => void`
+- `onLoad?` / `(load)` / `@ad-load`: `() => void`
+- `onError?` / `(error)` / `@ad-error`: `() => void`
+
+---
 
 ## Monorepo Structure
 
-- `packages/core`
-- `packages/react`
-- `packages/vue`
-- `packages/svelte`
-- `examples/react-vite`
-- `examples/vue-vite`
-- `examples/sveltekit`
+- `packages/core`: Core config registry, HTML srcdoc generators, message protocols.
+- `packages/react`: React / Remix / Next.js adapter.
+- `packages/vue`: Vue 3 adapter.
+- `packages/svelte`: Svelte adapter.
+- `packages/angular`: Angular Standalone components & service.
+- `packages/web-components`: Framework-agnostic custom elements (`<ad-banner>`, `<ad-container>`).
+- `packages/flutter`: Flutter Dart package (`flutter_adsterra_ad`) for Android, iOS & Web.
+
+---
 
 ## Local Development
 
 ```bash
 npm install
 npm run build
-npm run dev:react
-npm run dev:vue
-npm run dev:svelte
+npm run typecheck
 ```
 
-## Publish To npm
+---
+
+## Publish To npm & pub.dev
 
 ```bash
 npm login
 npm run publish:dry-run
 npm run publish:all
 ```
-
-Publish order is handled in scripts: `core` -> `react` -> `vue` -> `svelte`.
-
-## Notes
-
-- Preferred: call `configureAds({ ... })` once at app startup.
-- Optional: pass `adKey` on a specific `AdBanner`/`AdContainer` to override global config.
-- Replace demo ad keys with your own keys before production usage.
-- `SocialBar` stores close state in `sessionStorage`.

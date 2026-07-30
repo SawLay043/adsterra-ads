@@ -47,10 +47,19 @@ export function AdBanner({
   onLoad,
   onError
 }: AdBannerProps) {
-  const bannerId = useRef(createBannerId());
+  const [isMounted, setIsMounted] = useState(false);
+  const bannerId = useRef<string | null>(null);
+  if (!bannerId.current) {
+    bannerId.current = createBannerId();
+  }
+
   const [activeProvider, setActiveProvider] = useState<AdProvider>(provider);
   const [adLoaded, setAdLoaded] = useState(false);
   const [adFailed, setAdFailed] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   useEffect(() => {
     setActiveProvider(provider);
@@ -60,7 +69,7 @@ export function AdBanner({
 
   const config = resolveAdConfig(format, adKey);
   const srcDoc = useMemo(
-    () => buildSrcDoc({ format, provider: activeProvider, config, bannerId: bannerId.current }),
+    () => buildSrcDoc({ format, provider: activeProvider, config, bannerId: bannerId.current! }),
     [format, activeProvider, config]
   );
 
@@ -78,8 +87,10 @@ export function AdBanner({
         onError?.();
       }
     };
-    window.addEventListener('message', handler);
-    return () => window.removeEventListener('message', handler);
+    if (typeof window !== 'undefined') {
+      window.addEventListener('message', handler);
+      return () => window.removeEventListener('message', handler);
+    }
   }, [onLoad, onError]);
 
   if (adFailed && !showFallbackPlaceholder) return null;
