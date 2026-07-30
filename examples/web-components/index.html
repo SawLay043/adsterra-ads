@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adsterra Ads - Web Components Example</title>
+  </head>
+  <body style="font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 2rem;">
+    <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+      <h1>Adsterra Ads - Web Components (Solid, Astro, HTMX, Vanilla HTML)</h1>
+
+      <section>
+        <h2>300x250 Custom Element (&lt;ad-banner&gt;)</h2>
+        <ad-banner
+          format="300x250"
+          ad-label="Sponsored Ad"
+          show-ad-label="true"
+          ad-label-position="top-center"
+          show-fallback-placeholder="true"
+        ></ad-banner>
+      </section>
+
+      <section>
+        <h2>728x90 Custom Element (&lt;ad-container&gt;)</h2>
+        <ad-container
+          format="728x90"
+          show-ad-label="false"
+          show-fallback-placeholder="true"
+        ></ad-container>
+      </section>
+    </div>
+
+    <script type="module">
+      import { configureAds } from '@adsterra-ad/web-components';
+
+      configureAds({
+        '300x250': 'a63df507acd2eab9674d17bcafcb2514',
+        '728x90': '608c40ac4f99ec5b1f15de546417ccba'
+      });
+    </script>
+  </body>
+</html>

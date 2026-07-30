@@ -1,0 +1,17 @@
+{
+  "name": "example-web-components",
+  "private": true,
+  "version": "0.1.4",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@adsterra-ad/web-components": "0.1.4"
+  },
+  "devDependencies": {
+    "vite": "^5.4.2"
+  }
+}

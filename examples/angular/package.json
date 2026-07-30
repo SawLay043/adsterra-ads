@@ -1,0 +1,25 @@
+{
+  "name": "example-angular",
+  "private": true,
+  "version": "0.1.4",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@angular/core": "^18.2.0",
+    "@angular/common": "^18.2.0",
+    "@angular/compiler": "^18.2.0",
+    "@angular/platform-browser": "^18.2.0",
+    "@angular/platform-browser-dynamic": "^18.2.0",
+    "zone.js": "^0.14.10",
+    "@adsterra-ad/angular": "0.1.4"
+  },
+  "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^1.11.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2"
+  }
+}
