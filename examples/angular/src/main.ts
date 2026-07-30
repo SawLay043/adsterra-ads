@@ -1,4 +1,5 @@
 import 'zone.js';
+import '@angular/compiler';
 import { Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AdBannerComponent, AdContainerComponent, configureAds } from '@adsterra-ad/angular';

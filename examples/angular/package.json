@@ -18,7 +18,8 @@
     "@adsterra-ad/angular": "0.1.4"
   },
   "devDependencies": {
-    "@analogjs/vite-plugin-angular": "^1.11.0",
+    "@analogjs/vite-plugin-angular": "^1.13.0",
+    "@angular/compiler-cli": "^18.2.0",
     "typescript": "^5.5.4",
     "vite": "^5.4.2"
   }
