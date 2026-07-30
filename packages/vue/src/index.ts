@@ -80,19 +80,7 @@ export const AdBanner = defineComponent({
       textAlign: props.adLabelPosition.endsWith('left') ? 'left' : props.adLabelPosition.endsWith('right') ? 'right' : 'center',
       width: '100%'
     }));
-    const visibilityStyle = computed(() =>
-      adLoaded.value || (adFailed.value && props.showFallbackPlaceholder)
-        ? { opacity: '1', transform: 'scale(1)' }
-        : {
-            opacity: '0',
-            transform: 'scale(0.95)',
-            pointerEvents: 'none',
-            position: 'absolute',
-            width: '0',
-            height: '0',
-            overflow: 'hidden'
-          }
-    );
+    const visibilityStyle = computed(() => ({ opacity: '1', transform: 'scale(1)' }));
 
     const onMessage = (event: MessageEvent<BannerMessage>) => {
       const data = event.data;
@@ -162,19 +150,7 @@ export const AdContainer = defineComponent({
 
     return () => {
       if (adFailed.value && !props.showFallbackPlaceholder) return null;
-      const containerVisibilityStyle = adLoaded.value
-        || (adFailed.value && props.showFallbackPlaceholder)
-        ? { opacity: '1', transform: 'scale(1)' }
-        : {
-            opacity: '0',
-            transform: 'scale(0.95)',
-            pointerEvents: 'none',
-            position: 'absolute',
-            width: '0',
-            height: '0',
-            overflow: 'hidden'
-          };
-      return h('div', { style: containerVisibilityStyle }, [
+      return h('div', { style: { opacity: '1', transform: 'scale(1)' } }, [
         h(AdBanner, {
           format: props.format,
           provider: props.provider,

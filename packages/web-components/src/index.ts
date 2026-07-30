@@ -114,9 +114,7 @@ export class AdBannerElement extends HTMLElement {
       ? 'right'
       : 'center';
 
-    const visibilityCss = isVisible
-      ? 'opacity:1; transform:scale(1);'
-      : 'opacity:0; transform:scale(0.95); pointer-events:none; position:absolute; width:0; height:0; overflow:hidden;';
+    const visibilityCss = 'opacity:1; transform:scale(1);';
 
     let contentHtml = '';
     if (this.adFailed && showFallbackPlaceholder) {

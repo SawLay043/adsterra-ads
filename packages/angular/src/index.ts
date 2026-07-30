@@ -7,17 +7,15 @@ import {
   OnDestroy,
   OnChanges,
   SimpleChanges,
-  SecurityContext,
   Inject,
-  PLATFORM_ID
+  PLATFORM_ID,
+  ChangeDetectorRef
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import {
   buildSrcDoc,
   configureAds,
   createBannerId,
-  getBannerStyle,
   resolveAdConfig,
   type AdFormat,
   type AdProvider,
@@ -59,7 +57,7 @@ export type AdLabelPosition =
         <ng-template #iframeTpl>
           <iframe
             title="Advertisement"
-            [srcdoc]="safeSrcDoc"
+            [srcdoc]="rawSrcDoc"
             width="100%"
             height="100%"
             frameBorder="0"
@@ -74,7 +72,7 @@ export type AdLabelPosition =
   `
 })
 export class AdBannerComponent implements OnInit, OnDestroy, OnChanges {
-  @Input({ required: true }) format!: AdFormat;
+  @Input() format!: AdFormat;
   @Input() provider: AdProvider = 'adsterra';
   @Input() className?: string;
   @Input() adKey?: string;
@@ -90,7 +88,7 @@ export class AdBannerComponent implements OnInit, OnDestroy, OnChanges {
   bannerId: string = createBannerId();
   adLoaded: boolean = false;
   adFailed: boolean = false;
-  safeSrcDoc?: SafeHtml;
+  rawSrcDoc: string = '';
 
   wrapperStyle: Record<string, string> = {};
   labelStyle: Record<string, string> = {};
@@ -99,16 +97,20 @@ export class AdBannerComponent implements OnInit, OnDestroy, OnChanges {
   private messageHandler?: (event: MessageEvent<BannerMessage>) => void;
 
   constructor(
-    private sanitizer: DomSanitizer,
+    private cdr: ChangeDetectorRef,
     @Inject(PLATFORM_ID) private platformId: object
   ) {}
 
+  get pos(): AdLabelPosition {
+    return this.adLabelPosition || 'top-left';
+  }
+
   get isTopLabel(): boolean {
-    return this.adLabelPosition.startsWith('top');
+    return this.pos.startsWith('top');
   }
 
   get isBottomLabel(): boolean {
-    return this.adLabelPosition.startsWith('bottom');
+    return this.pos.startsWith('bottom');
   }
 
   ngOnInit(): void {
@@ -129,39 +131,29 @@ export class AdBannerComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   private updateConfig(): void {
-    const config = resolveAdConfig(this.format, this.adKey);
-    const rawSrcDoc = buildSrcDoc({
-      format: this.format,
-      provider: this.provider,
+    const fmt = this.format || '300x250';
+    const prv = this.provider || 'adsterra';
+    const config = resolveAdConfig(fmt, this.adKey);
+    this.rawSrcDoc = buildSrcDoc({
+      format: fmt,
+      provider: prv,
       config,
       bannerId: this.bannerId
     });
 
-    this.safeSrcDoc = this.sanitizer.bypassSecurityTrustHtml(rawSrcDoc);
-
     const widthVal = typeof config.width === 'number' ? `${config.width}px` : config.width;
     const heightVal = typeof config.height === 'number' ? `${config.height}px` : config.height;
-
-    const isVisible = this.adLoaded || (this.adFailed && this.showFallbackPlaceholder);
 
     this.wrapperStyle = {
       display: 'inline-flex',
       flexDirection: 'column',
       alignItems: 'flex-start',
       width: widthVal,
-      ...(isVisible
-        ? { opacity: '1', transform: 'scale(1)' }
-        : {
-            opacity: '0',
-            transform: 'scale(0.95)',
-            pointerEvents: 'none',
-            position: 'absolute',
-            width: '0',
-            height: '0',
-            overflow: 'hidden'
-          })
+      opacity: '1',
+      transform: 'scale(1)'
     };
 
+    const position = this.pos;
     this.labelStyle = {
       fontSize: '10px',
       fontWeight: '600',
@@ -170,9 +162,9 @@ export class AdBannerComponent implements OnInit, OnDestroy, OnChanges {
       opacity: '0.6',
       marginBottom: this.isTopLabel ? '4px' : '0px',
       marginTop: this.isBottomLabel ? '4px' : '0px',
-      textAlign: this.adLabelPosition.endsWith('left')
+      textAlign: position.endsWith('left')
         ? 'left'
-        : this.adLabelPosition.endsWith('right')
+        : position.endsWith('right')
         ? 'right'
         : 'center',
       width: '100%'
@@ -199,10 +191,12 @@ export class AdBannerComponent implements OnInit, OnDestroy, OnChanges {
         this.adLoaded = true;
         this.updateConfig();
         this.load.emit();
+        this.cdr.markForCheck();
       } else if (data.type === 'ad-load-error') {
         this.adFailed = true;
         this.updateConfig();
         this.error.emit();
+        this.cdr.markForCheck();
       }
     };
 
@@ -215,7 +209,7 @@ export class AdBannerComponent implements OnInit, OnDestroy, OnChanges {
   standalone: true,
   imports: [CommonModule, AdBannerComponent],
   template: `
-    <div [class]="containerClassName || ''" [ngStyle]="containerStyle">
+    <div *ngIf="!adFailed || showFallbackPlaceholder" [class]="containerClassName || ''" [ngStyle]="containerStyle">
       <ad-banner
         [format]="format"
         [provider]="provider"
@@ -233,7 +227,7 @@ export class AdBannerComponent implements OnInit, OnDestroy, OnChanges {
   `
 })
 export class AdContainerComponent {
-  @Input({ required: true }) format!: AdFormat;
+  @Input() format!: AdFormat;
   @Input() provider: AdProvider = 'adsterra';
   @Input() className?: string;
   @Input() containerClassName?: string;
@@ -247,25 +241,22 @@ export class AdContainerComponent {
   adLoaded: boolean = false;
   adFailed: boolean = false;
 
+  constructor(private cdr: ChangeDetectorRef) {}
+
   get containerStyle(): Record<string, string> {
-    const isVisible = this.adLoaded || (this.adFailed && this.showFallbackPlaceholder);
-    if (isVisible) return { opacity: '1', transform: 'scale(1)' };
     return {
-      opacity: '0',
-      transform: 'scale(0.95)',
-      pointerEvents: 'none',
-      position: 'absolute',
-      width: '0',
-      height: '0',
-      overflow: 'hidden'
+      opacity: '1',
+      transform: 'scale(1)'
     };
   }
 
   onBannerLoad(): void {
     this.adLoaded = true;
+    this.cdr.markForCheck();
   }
 
   onBannerError(): void {
     this.adFailed = true;
+    this.cdr.markForCheck();
   }
 }

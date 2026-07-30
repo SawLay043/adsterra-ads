@@ -113,7 +113,7 @@ export function buildSrcDoc(params: {
     return `
 <html style="${getSlotStyle(config)}"><head>${reporterScript({ bannerId, format, provider })}</head>
 <body style="${getAdDocumentStyle(config)}">
-${sOpen} async="async" data-cfasync="false" src="https://pl28807911.effectivegatecpm.com/${config.key}/invoke.js">${sClose}
+${sOpen} async="async" data-cfasync="false" src="https://pl28807911.effectivegatecpm.com/${config.key}/invoke.js" onerror="report('ad-load-error', 'script-error')">${sClose}
 <div id="container-${config.key}"></div>
 </body></html>`;
   }
@@ -124,7 +124,7 @@ ${sOpen} async="async" data-cfasync="false" src="https://pl28807911.effectivegat
 ${sOpen} type="text/javascript">
 atOptions = { 'key': '${config.key}', 'format': 'iframe', 'height': ${config.height}, 'width': ${config.width}, 'params': {} };
 ${sClose}
-${sOpen} type="text/javascript" src="https://www.highperformanceformat.com/${config.key}/invoke.js">${sClose}
+${sOpen} type="text/javascript" src="https://www.highperformanceformat.com/${config.key}/invoke.js" onerror="report('ad-load-error', 'script-error')">${sClose}
 </body></html>`;
 }
 
@@ -138,7 +138,7 @@ export function withAdKey(config: AdConfig, adKey?: string): AdConfig {
 }
 
 export function resolveAdConfig(format: AdFormat, adKey?: string): AdConfig {
-  const base = DEFAULT_AD_CONFIGS[format];
-  const resolvedKey = adKey || getConfiguredAdKey(format);
+  const base = DEFAULT_AD_CONFIGS[format] || DEFAULT_AD_CONFIGS['300x250'];
+  const resolvedKey = adKey || (format ? getConfiguredAdKey(format) : undefined);
   return withAdKey(base, resolvedKey);
 }

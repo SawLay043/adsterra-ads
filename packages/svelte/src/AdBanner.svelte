@@ -52,9 +52,7 @@
   $: bottomLabel = showAdLabel && adLabelPosition.startsWith('bottom');
   $: labelSpacing = topLabel ? 'margin-bottom:4px;' : bottomLabel ? 'margin-top:4px;' : '';
   $: labelAlign = `text-align:${adLabelPosition.endsWith('left') ? 'left' : adLabelPosition.endsWith('right') ? 'right' : 'center'};width:100%;`;
-  $: visibilityStyle = adLoaded || (adFailed && showFallbackPlaceholder)
-    ? 'opacity:1;transform:scale(1);'
-    : 'opacity:0;transform:scale(0.95);pointer-events:none;position:absolute;width:0;height:0;overflow:hidden;';
+  $: visibilityStyle = 'opacity:1;transform:scale(1);';
 
   const handleMessage = (event: MessageEvent<BannerMessage>) => {
     const data = event.data;

@@ -2,14 +2,14 @@
   "name": "@adsterra-ad/angular",
   "version": "0.1.4",
   "type": "module",
-  "main": "dist/index.cjs",
+  "main": "dist/index.js",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "default": "./dist/index.js"
     }
   },
   "files": [
@@ -36,7 +36,7 @@
     "@adsterra-ad/core": "0.1.4"
   },
   "scripts": {
-    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "build": "ngc -p tsconfig.json",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run build && npm run typecheck"
   },
@@ -44,8 +44,8 @@
     "@angular/core": "^18.2.0",
     "@angular/common": "^18.2.0",
     "@angular/compiler": "^18.2.0",
+    "@angular/compiler-cli": "^18.2.0",
     "@angular/platform-browser": "^18.2.0",
-    "tsup": "^8.2.4",
     "typescript": "^5.5.4"
   }
 }

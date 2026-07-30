@@ -1,0 +1,61 @@
+import { EventEmitter, OnInit, OnDestroy, OnChanges, SimpleChanges, ChangeDetectorRef } from '@angular/core';
+import { configureAds, type AdFormat, type AdProvider } from '@adsterra-ad/core';
+import * as i0 from "@angular/core";
+export { configureAds };
+export type AdLabelPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
+export declare class AdBannerComponent implements OnInit, OnDestroy, OnChanges {
+    private cdr;
+    private platformId;
+    format: AdFormat;
+    provider: AdProvider;
+    className?: string;
+    adKey?: string;
+    adLabel: string;
+    showAdLabel: boolean;
+    adLabelPosition: AdLabelPosition;
+    showFallbackPlaceholder: boolean;
+    fallbackPlaceholderText: string;
+    load: EventEmitter<void>;
+    error: EventEmitter<void>;
+    bannerId: string;
+    adLoaded: boolean;
+    adFailed: boolean;
+    rawSrcDoc: string;
+    wrapperStyle: Record<string, string>;
+    labelStyle: Record<string, string>;
+    bannerStyle: Record<string, string>;
+    private messageHandler?;
+    constructor(cdr: ChangeDetectorRef, platformId: object);
+    get pos(): AdLabelPosition;
+    get isTopLabel(): boolean;
+    get isBottomLabel(): boolean;
+    ngOnInit(): void;
+    ngOnChanges(changes: SimpleChanges): void;
+    ngOnDestroy(): void;
+    private updateConfig;
+    private setupMessageListener;
+    static ɵfac: i0.ɵɵFactoryDeclaration<AdBannerComponent, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AdBannerComponent, "ad-banner", never, { "format": { "alias": "format"; "required": false; }; "provider": { "alias": "provider"; "required": false; }; "className": { "alias": "className"; "required": false; }; "adKey": { "alias": "adKey"; "required": false; }; "adLabel": { "alias": "adLabel"; "required": false; }; "showAdLabel": { "alias": "showAdLabel"; "required": false; }; "adLabelPosition": { "alias": "adLabelPosition"; "required": false; }; "showFallbackPlaceholder": { "alias": "showFallbackPlaceholder"; "required": false; }; "fallbackPlaceholderText": { "alias": "fallbackPlaceholderText"; "required": false; }; }, { "load": "load"; "error": "error"; }, never, never, true, never>;
+}
+export declare class AdContainerComponent {
+    private cdr;
+    format: AdFormat;
+    provider: AdProvider;
+    className?: string;
+    containerClassName?: string;
+    adKey?: string;
+    adLabel: string;
+    showAdLabel: boolean;
+    adLabelPosition: AdLabelPosition;
+    showFallbackPlaceholder: boolean;
+    fallbackPlaceholderText: string;
+    adLoaded: boolean;
+    adFailed: boolean;
+    constructor(cdr: ChangeDetectorRef);
+    get containerStyle(): Record<string, string>;
+    onBannerLoad(): void;
+    onBannerError(): void;
+    static ɵfac: i0.ɵɵFactoryDeclaration<AdContainerComponent, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<AdContainerComponent, "ad-container", never, { "format": { "alias": "format"; "required": false; }; "provider": { "alias": "provider"; "required": false; }; "className": { "alias": "className"; "required": false; }; "containerClassName": { "alias": "containerClassName"; "required": false; }; "adKey": { "alias": "adKey"; "required": false; }; "adLabel": { "alias": "adLabel"; "required": false; }; "showAdLabel": { "alias": "showAdLabel"; "required": false; }; "adLabelPosition": { "alias": "adLabelPosition"; "required": false; }; "showFallbackPlaceholder": { "alias": "showFallbackPlaceholder"; "required": false; }; "fallbackPlaceholderText": { "alias": "fallbackPlaceholderText"; "required": false; }; }, {}, never, never, true, never>;
+}
+//# sourceMappingURL=index.d.ts.map

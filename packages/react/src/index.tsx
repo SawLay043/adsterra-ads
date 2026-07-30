@@ -97,7 +97,7 @@ export function AdBanner({
 
   const wrapperStyle = getWrapperStyle(config);
   const labelStyle = getLabelStyle(adLabelPosition);
-  const visibilityStyle = getVisibilityStyle(adLoaded || (adFailed && showFallbackPlaceholder));
+  const visibilityStyle = getVisibilityStyle();
   const bannerStyle = { ...parseStyle(getBannerStyle(config)), overflow: 'hidden' };
 
   return (
@@ -140,15 +140,12 @@ export function AdContainer({
   fallbackPlaceholderText,
   containerClassName
 }: AdContainerProps) {
-  const [adLoaded, setAdLoaded] = useState(false);
   const [adFailed, setAdFailed] = useState(false);
 
   if (adFailed && !showFallbackPlaceholder) return null;
 
-  const visibilityStyle = getVisibilityStyle(adLoaded || (adFailed && !!showFallbackPlaceholder));
-
   return (
-    <div className={`${containerClassName ?? ''}`.trim()} style={visibilityStyle}>
+    <div className={`${containerClassName ?? ''}`.trim()}>
       <AdBanner
         format={format}
         provider={provider}
@@ -159,7 +156,6 @@ export function AdContainer({
         adLabelPosition={adLabelPosition}
         showFallbackPlaceholder={showFallbackPlaceholder}
         fallbackPlaceholderText={fallbackPlaceholderText}
-        onLoad={() => setAdLoaded(true)}
         onError={() => setAdFailed(true)}
       />
     </div>
@@ -201,17 +197,8 @@ function getLabelStyle(position: AdLabelPosition): React.CSSProperties {
   };
 }
 
-function getVisibilityStyle(isVisible: boolean): React.CSSProperties {
-  if (isVisible) return { opacity: 1, transform: 'scale(1)' };
-  return {
-    opacity: 0,
-    transform: 'scale(0.95)',
-    pointerEvents: 'none',
-    position: 'absolute',
-    width: 0,
-    height: 0,
-    overflow: 'hidden'
-  };
+function getVisibilityStyle(): React.CSSProperties {
+  return { opacity: 1, transform: 'scale(1)' };
 }
 
 function FallbackPlaceholder({ format, text }: { format: AdFormat; text: string }) {
