@@ -1,5 +1,23 @@
 # adsterra-ad
 
+> [!WARNING]
+> **This repository is archived and no longer maintained.**
+>
+> For those of us who can't get into Google's ad network, there are alternatives. But before you jump on any of them, a warning based on my own experience:
+>
+> **I'd avoid Adsterra.**
+> - **Poor ad quality & safety risks:** The ad quality on that network has been poor — a lot of it is low-effort sponsored content, and I've seen it serve aggressive and, in some cases, malicious ad creatives that can put your users' devices at risk. That's not just annoying; it's a real problem for your app's reputation and for app store reviews.
+> - **Terrible banner payouts:** Adsterra's banner ads in particular pay next to nothing. Even with steady traffic and impressions, banner CPMs are abysmally low (often fractions of a cent), making them completely not worth the hit to user experience, page performance, and user trust. Most of Adsterra's higher-paying formats rely on intrusive popunders or redirects rather than standard banners.
+>
+> **What worked better for me:**
+> HilltopAds has worked better for me. Their video ads generally pay more, and the ad quality is noticeably better than most non-Google alternatives.
+>
+> Full disclosure: I do have a referral link if you want to use it (completely optional): https://hilltopads.com/?ref=368618
+>
+> Hope this helps someone who's been stuck trying to get into Google's ad network.
+
+---
+
 Framework-ready ad components for Adsterra with adapters for **React / Remix / Next.js**, **Vue**, **Svelte**, **Angular**, **Web Components** (SolidJS, Astro, HTMX, Vanilla HTML), and **Flutter** (iOS, Android, Web).
 
 This is a community project. It is not affiliated with, endorsed by, sponsored by, or officially associated with Adsterra.
